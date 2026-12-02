@@ -2,60 +2,38 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IP Coğrafi Konum & İstihbarat</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fa520f' stroke='%2344403c' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif' font-weight='800' font-size='13' letter-spacing='-0.5'%3EMK%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>IP Coğrafi Konum &amp; Ağ İstihbaratı — VibeCodedApps Standalone</title>
+  <!-- Self-Hosted Local Fonts (KVKK m.9 & GDPR Art. 44 — Zero External Font CDN) -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Precompiled Tailwind CSS + MK Studio Mistral Theme -->
+  <link rel="stylesheet" href="css/tailwind.min.css">
   <link rel="stylesheet" href="css/mistral-theme.css">
-  <style>
-    :root {
-      --mistral-ink: #1c1917;
-      --mistral-slate: #78716c;
-      --mistral-stone: #a8a29e;
-      --mistral-hairline: #e7e5e4;
-      --mistral-cream: #f5f5f4;
-      --mistral-cream-deeper: #e7e5e4;
-      --mistral-cream-light: #fafaf9;
-      --mistral-beige-deep: #d6d3d1;
-      --mistral-orange: #fa520f;
-    }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #fafaf9; color: var(--mistral-ink); }
-    h1, h2, h3, h4, .font-editorial { font-family: 'Newsreader', serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .bg-mistral-cream { background-color: var(--mistral-cream); }
-    .bg-mistral-cream-deeper { background-color: var(--mistral-cream-deeper); }
-    .bg-mistral-cream-light { background-color: var(--mistral-cream-light); }
-    .text-mistral-ink { color: var(--mistral-ink); }
-    .text-mistral-slate { color: var(--mistral-slate); }
-    .text-mistral-stone { color: var(--mistral-stone); }
-    .text-mistral-orange { color: var(--mistral-orange); }
-    .border-mistral-hairline { border-color: var(--mistral-hairline); }
-    .border-mistral-beige-deep { border-color: var(--mistral-beige-deep); }
-    .hover\\:bg-mistral-cream-deeper:hover { background-color: var(--mistral-cream-deeper) !important; }
-    .hover\\:text-mistral-ink:hover { color: var(--mistral-ink) !important; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E2028'/%3E%3Cstop offset='100%25' stop-color='%23090A0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23bg)' stroke='%232E323E' stroke-width='1.5'/%3E%3Cpath d='M7.5 27.5V12.5H10.6L14.5 20.2L18.4 12.5H21.5V27.5H18.6V17.6L15.4 23.8H13.6L10.4 17.6V27.5H7.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M24.2 27.5V12.5H27.2V19.2L32.8 12.5H36.5L30.5 19.4L36.8 27.5H33.1L28.4 21.3L27.2 22.7V27.5H24.2Z' fill='%23FFFFFF'/%3E%3Ccircle cx='35.2' cy='9.2' r='2' fill='%23FA520F'/%3E%3C/svg%3E">
+  <script>
+    window.__VIBE_STANDALONE__ = true;
+    window.__VIBE_APP_ID__ = "ip-konum";
+  </script>
+  <script src="js/vibe-runtime.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
-<body class="p-4 sm:p-8">
-  <div class="max-w-7xl mx-auto">
-    <!-- Üst Başlık & Navigasyon -->
-      <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<body class="bg-mistral-canvas text-mistral-ink min-h-screen flex flex-col antialiased selection:bg-mistral-orange selection:text-white">
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+<!-- Üst Başlık & Navigasyon -->
+      <div class="vibe-page-header mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-3">
             
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-mistral-orange text-[11px] font-mono font-bold">Geliştirici Araçları</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-normal font-editorial tracking-tight mt-1.5 text-mistral-ink flex items-center gap-2">
-            <span>🌐</span> IP Coğrafi Konum & Ağ İstihbaratı
-          </h1>
+          <div class="flex items-center gap-3.5 mt-2"><span class="vibe-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mistral-ink font-editorial">IP Coğrafi Konum & Ağ İstihbaratı</h1></div>
           <p class="text-mistral-slate text-sm mt-0.5 font-normal">
             ip-api altyapısı ve SSRF korumalı ağ teşhisi ile IP lokasyonu, İnternet Servis Sağlayıcısı (ISP), ASN ve harita koordinatları.
           </p>
         </div>
 
         <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink shadow-xs">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
           <span class="font-medium" id="ip-badge-status">Teşhis Hazır</span>
         </div>
       </div>
@@ -70,7 +48,7 @@
               placeholder="IP adresi girin (örn: 8.8.8.8 veya 1.1.1.1) ya da boş bırakıp kendi IP'nizi arayın..." 
               onkeydown="if(event.key==='Enter') lookupIp()"
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
-            <span class="absolute left-3.5 top-3 text-mistral-stone text-sm">🔎</span>
+            <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
           <button 
             type="button" 
@@ -82,7 +60,7 @@
             type="button" 
             onclick="lookupSelfIp()" 
             class="px-4 py-2.5 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
-            <span>📍</span> Kendi IP'mi Getir
+            <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Kendi IP'mi Getir
           </button>
         </div>
 
@@ -127,10 +105,10 @@
             </div>
           </div>
 
-          <!-- Strix SSRF Koruma Rozeti -->
+          <!-- Web Security Scanner SSRF Koruma Rozeti -->
           <div class="p-4 rounded-xl bg-mistral-cream-light border border-mistral-beige-deep text-xs text-mistral-slate space-y-1.5">
             <div class="font-bold text-mistral-ink flex items-center gap-1.5">
-              <span>🛡️</span> Strix SSRF Savunması Aktif
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> SSRF Savunması Aktif
             </div>
             <p class="leading-relaxed text-[11px]">
               Dahili ağlar, yerel IP adresleri (127.0.0.1, 10.x, 192.168.x, 172.16-31.x) ve bulut metaveri IP'si sunucu tarafında filtrelenir; sadece genel internet adresleri çözümlenir.
@@ -145,12 +123,15 @@
           </div>
         </div>
       </div>
-  </div>
+  </main>
 
-  <footer class="mt-16 text-center text-xs text-mistral-stone border-t border-mistral-hairline pt-6">
-    <p><a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">VibeCodedApps</a> projesinin parçası • Açık Kaynak Standalone Sürüm • Veriler: <a href="https://ipwho.is/" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">ipwho.is</a> (HTTPS + CORS destekli) • Harita: <a href="https://leafletjs.com/" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">Leaflet</a> + OpenStreetMap</p>
+  <div class="sunset-stripe mt-auto"></div>
+  <footer class="bg-mistral-cream border-t border-mistral-beige-deep py-5 px-4 sm:px-6 text-mistral-slate text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>MK Studio · Zero-Backend Standalone Edition (Veriler yalnızca tarayıcınızda saklanır)</span>
+      <a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener noreferrer" class="hover:text-mistral-orange transition font-medium">VibeCodedApps Monorepo &rarr;</a>
+    </div>
   </footer>
-
-  <script src="js/app.js"></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
